@@ -49,6 +49,18 @@ docker run -d -p 8000:8000 -p 9443:9443 --name portainer --restart=always -v /va
 ```
 
 
+### Local credentials and container access
+
+Keep credentials out of version control. The File Browser Compose file requires `FILEBROWSER_SMB_USER` and `FILEBROWSER_SMB_PASSWORD` in the local environment or an untracked `filebrowser/.env` file (restrict its permissions). Docker can expose CIFS driver options in its metadata; for a production host, prefer mounting the share outside Docker with a protected credentials file and bind-mounting the verified host mount.
+
+Pi-hole reads its web password from `pihole/secrets/pihole_password` using Docker Compose secrets. Create that file locally with a unique strong password and restrictive permissions before starting the service. Back up the existing Pi-hole configuration before changing image versions or migrating. Never print the credentials or commit them.
+
+Docker socket mounts give the container powerful access to the host; even a read-only mount does not restrict Docker API operations. Portainer needs host management access, and Uptime Kuma can use the socket for monitoring. Keep these services on a trusted network; remove the socket if the relevant feature is not used. Do not expose management interfaces directly to the internet. Review and pin image versions before a deployment.
+
+- [Docker Compose secrets](https://docs.docker.com/compose/how-tos/use-secrets/)
+- [Pi-hole Docker configuration](https://docs.pi-hole.net/docker/configuration/)
+- [OWASP Docker Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html)
+
 ### Useful links
 
 https://docs.portainer.io/user/kubernetes
