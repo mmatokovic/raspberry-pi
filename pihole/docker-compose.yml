@@ -13,10 +13,16 @@ services:
       - "80:80/tcp"
     environment:
       TZ: 'Europe/Zagreb'
-      WEBPASSWORD: 'password'
+      WEBPASSWORD_FILE: /run/secrets/pihole_password
+    secrets:
+      - pihole_password
     volumes:
       - './etc-pihole:/etc/pihole'
       - './etc-dnsmasq.d:/etc/dnsmasq.d'
     cap_add:
       - NET_ADMIN                             # Required if you are using Pi-hole as your DHCP server, else not needed
     restart: unless-stopped
+
+secrets:
+  pihole_password:
+    file: ./secrets/pihole_password

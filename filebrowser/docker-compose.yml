@@ -15,5 +15,5 @@ volumes:
   filebrowser-data:
     driver_opts:
       type: cifs
-      o: username=admin,password=password
+      o: "username=${FILEBROWSER_SMB_USER:?Set FILEBROWSER_SMB_USER},password=${FILEBROWSER_SMB_PASSWORD:?Set FILEBROWSER_SMB_PASSWORD}"
       device: "//192.168.5.100/public"
